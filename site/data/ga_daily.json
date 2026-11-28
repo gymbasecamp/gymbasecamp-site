@@ -1523,5 +1523,82 @@
    ]
   ],
   "users": 3
+ },
+ "2026-11-28": {
+  "countries": {
+   "South Korea": 1,
+   "United States": 1
+  },
+  "engaged_sessions": 1,
+  "engagement_sec": 17,
+  "events": {
+   "click": 1,
+   "first_visit": 1,
+   "official_click": 1,
+   "page_view": 2,
+   "pwa_open": 1,
+   "scroll": 2,
+   "session_start": 2,
+   "user_engagement": 1
+  },
+  "new_users": 1,
+  "sessions": 2,
+  "sources": {
+   "(direct)": 1,
+   "homescreen": 1
+  },
+  "top_brands_28d": [
+   [
+    "muscolo",
+    3,
+    5
+   ],
+   [
+    "drix",
+    3,
+    2
+   ],
+   [
+    "volante",
+    3,
+    1
+   ],
+   [
+    "uvu",
+    2,
+    3
+   ],
+   [
+    "nike",
+    1,
+    5
+   ],
+   [
+    "bysec",
+    1,
+    2
+   ],
+   [
+    "asrv",
+    1,
+    1
+   ],
+   [
+    "borntowin",
+    1,
+    1
+   ],
+   [
+    "carmid",
+    1,
+    1
+   ],
+   [
+    "darc-sport",
+    1,
+    1
+   ]
+  ],
+  "users": 2
  }
 }
