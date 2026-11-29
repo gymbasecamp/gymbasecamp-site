@@ -47,12 +47,6 @@
 "quiz": 0,
 "view": 1
 },
-"darc-sport": {
-"compare": 0,
-"official": 1,
-"quiz": 0,
-"view": 1
-},
 "drix": {
 "compare": 0,
 "official": 3,
@@ -81,7 +75,7 @@
 "compare": 0,
 "official": 3,
 "quiz": 0,
-"view": 5
+"view": 3
 },
 "nike": {
 "compare": 0,
@@ -92,12 +86,6 @@
 "on": {
 "compare": 0,
 "official": 1,
-"quiz": 0,
-"view": 1
-},
-"overwhelm": {
-"compare": 0,
-"official": 0,
 "quiz": 0,
 "view": 1
 },
