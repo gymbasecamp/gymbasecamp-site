@@ -31,7 +31,7 @@
 },
 "borntowin": {
 "compare": 1,
-"official": 1,
+"official": 0,
 "quiz": 0,
 "view": 1
 },
@@ -73,9 +73,9 @@
 },
 "muscolo": {
 "compare": 0,
-"official": 3,
+"official": 2,
 "quiz": 0,
-"view": 3
+"view": 2
 },
 "nike": {
 "compare": 0,

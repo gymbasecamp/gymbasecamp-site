@@ -1675,5 +1675,67 @@
    ]
   ],
   "users": 4
+ },
+ "2026-11-30": {
+  "countries": {},
+  "engaged_sessions": 0,
+  "engagement_sec": 0,
+  "events": {},
+  "new_users": 0,
+  "sessions": 0,
+  "sources": {},
+  "top_brands_28d": [
+   [
+    "drix",
+    3,
+    2
+   ],
+   [
+    "volante",
+    3,
+    1
+   ],
+   [
+    "uvu",
+    2,
+    3
+   ],
+   [
+    "muscolo",
+    2,
+    2
+   ],
+   [
+    "nike",
+    1,
+    5
+   ],
+   [
+    "bysec",
+    1,
+    2
+   ],
+   [
+    "asrv",
+    1,
+    1
+   ],
+   [
+    "carmid",
+    1,
+    1
+   ],
+   [
+    "on",
+    1,
+    1
+   ],
+   [
+    "reps-on-reps",
+    1,
+    1
+   ]
+  ],
+  "users": 0
  }
 }
