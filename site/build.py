@@ -76,6 +76,10 @@ safe = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replac
 rank_js = open(P('rank_v2.js'), encoding='utf-8').read().split('if(typeof module')[0]
 react_path = P('data/react.json')
 REACT = json.load(open(react_path, encoding='utf-8')) if os.path.exists(react_path) else {}
+_ap = P('data/affiliate.json')
+_AF = json.load(open(_ap, encoding='utf-8')) if os.path.exists(_ap) else {}
+AFF = {k: v for k, v in (_AF.get('links') or {}).items() if isinstance(v, dict) and v.get('to')}
+app = app.replace('__AFF__', safe(AFF))
 app = app.replace('/*__RANK_V2__*/', rank_js).replace('__REACT__', safe(REACT))
 import datetime as _dt
 _hp = P('data/rank_history.json')

@@ -45,7 +45,9 @@
 </div>
 
 <script>
-const ou=u=>{try{const x=new URL(u);if(!x.searchParams.has('utm_source')){x.searchParams.set('utm_source','gymbasecamp');x.searchParams.set('utm_medium','referral');}return x.toString()}catch(e){return u}};
+const AFF = __AFF__; const AFFTO=new Set(Object.values(AFF).map(v=>{try{return new URL(v.to).href}catch(e){return v.to}}));
+const su=u=>(AFF[u]&&AFF[u].to)||u;
+const ou=u=>{if(AFF[u]&&AFF[u].to) return AFF[u].to;try{const x=new URL(u);if(!x.searchParams.has('utm_source')){x.searchParams.set('utm_source','gymbasecamp');x.searchParams.set('utm_medium','referral');}return x.toString()}catch(e){return u}};
 
 const BRANDS = __DATA__;
 const TOK = __TOK__;
@@ -384,7 +386,7 @@ function bDetailTop(b){ const ko=lang==='ko'; const c=ctxCat(b); const sc=scoreO
   return `<div class="bd"><div class="bd-bar"><a class="rk-back" href="#rank-${EV_SLUG[c]}" aria-label="${ko?'순위로':'Back'}">←</a><span class="bd-acts"><button type="button" class="bd-cmp" data-cmp="${b.id}" aria-pressed="false">${T().cmpAdd}</button><button type="button" class="bd-fav" data-fav="${b.id}" aria-pressed="${fav}" aria-label="${ko?'찜하기':'Save'}">${fav?'♥':'♡'}</button></span></div>
   <div class="bd-hero"><div><span class="bd-badge${rk===1?' gold':''}">${rk===1?CROWN:''}${esc(evS(c))} ${ko?`${rk}위`:`#${rk}`}</span><h1 class="bd-name">${esc(b.en)}</h1><p class="bd-ko">${esc(b.ko)} · ${esc(lb(b.origin))}${b.one&&ko?` · ${esc(b.one)}`:''}</p></div><div class="bd-score"><b>${sc}</b><small>${ko?'100점 만점':'/ 100'}</small></div></div>
   <section class="why"><div class="why-h"><h2>${ko?`왜 ${sc}점일까`:`Why ${sc}`}</h2><a href="#about">${ko?'채점 기준 →':'Criteria →'}</a></div>${whyParts(b,c)}<p class="why-n">${ko?'현직 퍼스널 트레이너가 정한 기준 · 매일 다시 계산':'Criteria set by a working personal trainer · updated daily'}</p></section>
-  <section class="buy"><h2>${ko?'어디서 살까':'Where to buy'}</h2>${shops.map(([n,u,t],i)=>`<a class="buy-r" href="${esc(i===0?ou(u):u)}" target="_blank" rel="noopener${i?' nofollow':''}" data-track="${i===0?'official_click':'shop_click'}" data-brand="${esc(b.en)}" data-from="buy_list"><span><b>${esc(n)}</b>${t?`<small>${esc(t)}</small>`:''}</span><em>↗</em></a>`).join('')}${b.price?`<p class="buy-p">${ko?'가격대':'Price'} · ${esc(b.price)}</p>`:''}</section></div>`; }
+  <section class="buy"><h2>${ko?'어디서 살까':'Where to buy'}</h2>${shops.map(([n,u,t],i)=>`<a class="buy-r" href="${esc(i===0?ou(u):su(u))}" target="_blank" rel="noopener${i?' nofollow':''}" data-track="${i===0?'official_click':'shop_click'}" data-brand="${esc(b.en)}" data-from="buy_list"><span><b>${esc(n)}</b>${t?`<small>${esc(t)}</small>`:''}</span><em>↗</em></a>`).join('')}${b.price?`<p class="buy-p">${ko?'가격대':'Price'} · ${esc(b.price)}</p>`:''}</section></div>`; }
 function viewHomeOld(){
   const n=BRANDS.length, ko=lang==='ko';
   const chip=(k,v)=>`<button type="button" class="ev-chip" data-evk="${k}" data-evv="${esc(v)}" aria-pressed="false">${esc(trOne?trOne(v):v)}</button>`;
@@ -701,7 +703,7 @@ function renderGrid(){
   const all=[...S.f,...S.origin,...(S.cat||[]),...S.type,...S.buy];
   document.getElementById('activeF').innerHTML=`<span class="count"><b>${list.length}</b> ${t.brandsN}</span>`+(all.length||S.q?` ${all.map(v=>`<button class="chip" aria-pressed="true" data-remove="${esc(v)}">${esc(lb(v))} ×</button>`).join('')}<button class="clear" data-clearall>${t.reset}</button>`:'');
   const sn=document.getElementById('fSumN'); if(sn) sn.textContent=all.length?t.selected(all.length):'';
-  syncCmp();
+  syncCmp(); markAff();
 }
 
 function viewPrivacy(){
@@ -727,7 +729,7 @@ function storyHTML(b){
 function shopName(n){ return n.replace(/\(([^()]+)\)$/,(m,x,i)=>n.slice(0,i).includes(x)?'':m).trim(); }
 function dTopExtra(b){ const ko=lang==='ko'; const c=ctxCat(b); const sc=scoreOf(b);
   const others=(b.shops||[]).filter(([n,u])=>{ try{ return new URL(u).hostname.replace(/^www\./,'')!==new URL(b.url).hostname.replace(/^www\./,''); }catch(e){ return true; } }).slice(0,3);
-  return `<div class="d-top"><a class="d-sc" href="#about">${ko?`${esc(evS(c))} 점수 <b>${sc}</b>/100 · 기준 보기 →<small class="d-ed">현직 퍼스널 트레이너가 정한 100점 기준 · 매일 다시 계산</small>`:`${esc(evS(c))} score <b>${sc}</b>/100 · how we score →<small class="d-ed">100-pt criteria set by a working personal trainer · recalculated daily</small>`}</a>${others.length?`<div class="d-shops"><span>${ko?'다른 구매처':'Also at'}</span>${others.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener nofollow" data-track="shop_click" data-brand="${esc(b.en)}" data-from="detail_top">${esc(shopName(n))} ↗</a>`).join('')}</div>`:''}</div>`; }
+  return `<div class="d-top"><a class="d-sc" href="#about">${ko?`${esc(evS(c))} 점수 <b>${sc}</b>/100 · 기준 보기 →<small class="d-ed">현직 퍼스널 트레이너가 정한 100점 기준 · 매일 다시 계산</small>`:`${esc(evS(c))} score <b>${sc}</b>/100 · how we score →<small class="d-ed">100-pt criteria set by a working personal trainer · recalculated daily</small>`}</a>${others.length?`<div class="d-shops"><span>${ko?'다른 구매처':'Also at'}</span>${others.map(([n,u])=>`<a href="${esc(su(u))}" target="_blank" rel="noopener nofollow" data-track="shop_click" data-brand="${esc(b.en)}" data-from="detail_top">${esc(shopName(n))} ↗</a>`).join('')}</div>`:''}</div>`; }
 function viewDetail(b){
   const t=T();
   const same=sorted(BRANDS.filter(x=>x.type===b.type&&x.id!==b.id),'score').slice(0,3);
@@ -757,7 +759,7 @@ function viewDetail(b){
           ${row(t.fPrice,esc(priceTxt(b.price)))}
           ${row(t.fFor,esc(trOne(b.gender)))}
           ${row(t.fBuy,esc(lb(b.buy)))}
-          ${(b.shops&&b.shops.length)?row(t.fShops,b.shops.map(([n,u])=>`<a class="shop-a" href="${esc(u)}" target="_blank" rel="noopener nofollow" data-track="shop_click" data-brand="${esc(b.en)}">${esc(n.replace(/\(([^()]+)\)$/,(m,x,i)=>n.slice(0,i).includes(x)?'':m).trim())} ↗</a>`).join('<br>')):''}
+          ${(b.shops&&b.shops.length)?row(t.fShops,b.shops.map(([n,u])=>`<a class="shop-a" href="${esc(su(u))}" target="_blank" rel="noopener nofollow" data-track="shop_click" data-brand="${esc(b.en)}">${esc(n.replace(/\(([^()]+)\)$/,(m,x,i)=>n.slice(0,i).includes(x)?'':m).trim())} ↗</a>`).join('<br>')):''}
           ${row(t.fUrl,`<a class="shop-a" href="${esc(ou(b.url))}" target="_blank" rel="noopener" data-track="official_click" data-brand="${esc(b.en)}">${esc(b.url.replace(/^https?:\/\//,''))}</a>`)}
           ${igLinks(b.ig)?row('Instagram',igLinks(b.ig).replace(/data-brand=""/g,`data-brand="${esc(b.en)}"`)):''}
         </dl>
@@ -1137,8 +1139,9 @@ function render(){
   stopAura(); if(key==='home') initRange(); else stopRange();
   document.querySelectorAll('[data-nav]').forEach(a=>{ if(a.dataset.nav===key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   try{ const na=document.querySelector('.nav [aria-current="page"]'), nv=na&&na.parentElement; if(nv&&nv.scrollWidth>nv.clientWidth+2){ const r=na.getBoundingClientRect(), q=nv.getBoundingClientRect(); if(r.left<q.left||r.right>q.right) nv.scrollLeft+=r.left-q.left-(q.width-r.width)/2; } }catch(e){}
-  syncCmp();
+  syncCmp(); markAff();
 }
+function markAff(){ if(!AFFTO.size) return; document.querySelectorAll('a[href]').forEach(a=>{ if(AFFTO.has(a.href)&&!a.dataset.aff){ a.dataset.aff='1'; a.rel='sponsored noopener'; a.title=(lang==='ko'?'제휴 링크 · 가격은 같아요':'Affiliate link · same price'); } }); }
 function route(){
   const h=(location.hash||'#home').slice(1);
   if(h.startsWith('b-')&&byId[h.slice(2)]) track('brand_view',{brand:byId[h.slice(2)].en});
@@ -1159,7 +1162,7 @@ function go(state){ S=Object.assign(emptyState(),JSON.parse(JSON.stringify(state
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a,label'); if(!t) return;
-  if(t.dataset.track) track(t.dataset.track,Object.assign({brand:t.dataset.brand},t.dataset.from?{from:t.dataset.from}:{}));
+  if(t.dataset.track) track(t.dataset.track,Object.assign({brand:t.dataset.brand},t.dataset.from?{from:t.dataset.from}:{},t.dataset.aff?{aff:1}:{}));
   if(t.id==='langBtn'){ lang=lang==='ko'?'en':'ko'; try{localStorage.setItem('gb_lang',lang);}catch(x){} track('lang_switch'); render(); return; }
   if(t.dataset.cmp){ toggleCmp(t.dataset.cmp); return; }
   if(t.dataset.cmprm){ cmp=cmp.filter(x=>x!==t.dataset.cmprm); saveCmp(); render(); return; }

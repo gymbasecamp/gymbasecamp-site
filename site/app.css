@@ -921,3 +921,6 @@ footer.gbfoot{background:#070D22!important}
 .p-score:not(:has(.bycat)){display:none!important}
 .d-img.noimg{display:none!important}
 @media (max-width:380px){.nav a{letter-spacing:.04em!important;padding:6px 7px!important}}
+
+/* affiliate link marker (shown only when data/affiliate.json has links) */
+a[data-aff]::after{content:'제휴';display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid currentColor;border-radius:3px;font-size:10px;line-height:1.3;font-weight:500;opacity:.7;vertical-align:middle;letter-spacing:0}
