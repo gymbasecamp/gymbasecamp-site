@@ -11,21 +11,9 @@
 "quiz": 0,
 "view": 1
 },
-"asics": {
-"compare": 0,
-"official": 0,
-"quiz": 0,
-"view": 2
-},
 "asrv": {
 "compare": 0,
 "official": 1,
-"quiz": 0,
-"view": 1
-},
-"battract": {
-"compare": 0,
-"official": 0,
 "quiz": 0,
 "view": 1
 },
@@ -33,15 +21,9 @@
 "compare": 1,
 "official": 0,
 "quiz": 0,
-"view": 1
+"view": 0
 },
 "bysec": {
-"compare": 0,
-"official": 1,
-"quiz": 0,
-"view": 2
-},
-"carmid": {
 "compare": 0,
 "official": 1,
 "quiz": 0,
