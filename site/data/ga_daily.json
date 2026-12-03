@@ -1815,5 +1815,83 @@
    ]
   ],
   "users": 6
+ },
+ "2026-12-03": {
+  "countries": {
+   "South Korea": 3,
+   "United Kingdom": 1,
+   "United States": 1
+  },
+  "engaged_sessions": 2,
+  "engagement_sec": 123,
+  "events": {
+   "first_visit": 5,
+   "lang_switch": 2,
+   "mycat_pick": 2,
+   "page_view": 6,
+   "pwa_bar_show": 1,
+   "scroll": 5,
+   "session_start": 5,
+   "user_engagement": 3
+  },
+  "new_users": 5,
+  "sessions": 5,
+  "sources": {
+   "(direct)": 4,
+   "instagram": 1
+  },
+  "top_brands_28d": [
+   [
+    "drix",
+    3,
+    2
+   ],
+   [
+    "volante",
+    3,
+    1
+   ],
+   [
+    "uvu",
+    2,
+    3
+   ],
+   [
+    "nike",
+    1,
+    5
+   ],
+   [
+    "asrv",
+    1,
+    1
+   ],
+   [
+    "muscolo",
+    1,
+    1
+   ],
+   [
+    "on",
+    1,
+    1
+   ],
+   [
+    "reps-on-reps",
+    1,
+    1
+   ],
+   [
+    "skullpig",
+    1,
+    1
+   ],
+   [
+    "a7",
+    1,
+    0
+   ]
+  ],
+  "users": 5
  }
 }
