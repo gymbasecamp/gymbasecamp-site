@@ -10,7 +10,7 @@
  "platforms": [
   "instagram"
  ],
- "approved": false,
+ "approved": true,
  "meta": {
   "format": "card",
   "sport": "여러 종목",
