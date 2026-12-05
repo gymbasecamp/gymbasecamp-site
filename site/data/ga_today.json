@@ -1,8 +1,9 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "events": {
-  "first_visit": 3,
+  "first_visit": 2,
   "page_view": 3,
+  "pwa_bar_show": 1,
   "scroll": 2,
   "session_start": 3,
   "user_engagement": 2
@@ -11,6 +12,6 @@
  "sources": {
   "(direct)": 3
  },
- "updated_kst": "2026-12-04 20:00",
+ "updated_kst": "2026-12-05 12:35",
  "users": 3
 }
