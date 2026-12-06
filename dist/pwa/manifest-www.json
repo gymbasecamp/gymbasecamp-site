@@ -9,8 +9,8 @@
  "scope": "https://www.gymbasecamp.kr/",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#07080d",
- "theme_color": "#07080d",
+ "background_color": "#080B14",
+ "theme_color": "#080B14",
  "categories": [
   "shopping",
   "sports",

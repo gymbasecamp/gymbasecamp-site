@@ -90,7 +90,7 @@ PREV = {'d': _ds[-1], 'r': {k: v[1:3] for k, v in _H[_ds[-1]].items()}} if _ds e
 app = app.replace('__PREV__', safe(PREV))
 app = app.replace('__DATA__', safe(B)).replace('__TOK__', safe(ns['TOK']))
 
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Inter:wght@200;300;400&display=swap">'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Inter:wght@200;300;400&display=swap">'
 snippet = f'<!-- GYM BASECAMP landing (built {__import__("datetime").date.today()}) -->\n{FONTS}\n<style>{css}</style>\n{app}'
 
 DESC = '국내외 짐웨어 브랜드 50+ 한곳에서. 머슬핏, 오버핏, 컴프레션, 애슬레저까지 나에게 맞는 운동복 브랜드를 발견하세요.'
