@@ -2041,5 +2041,81 @@
    ]
   ],
   "users": 6
+ },
+ "2026-12-06": {
+  "countries": {
+   "South Korea": 2,
+   "Sweden": 1,
+   "United States": 5
+  },
+  "engaged_sessions": 5,
+  "engagement_sec": 75,
+  "events": {
+   "first_visit": 8,
+   "page_view": 12,
+   "pwa_bar_show": 3,
+   "scroll": 10,
+   "session_start": 10,
+   "user_engagement": 3
+  },
+  "new_users": 8,
+  "sessions": 10,
+  "sources": {
+   "(direct)": 2,
+   "instagram": 8
+  },
+  "top_brands_28d": [
+   [
+    "drix",
+    3,
+    2
+   ],
+   [
+    "volante",
+    3,
+    1
+   ],
+   [
+    "uvu",
+    2,
+    3
+   ],
+   [
+    "nike",
+    1,
+    5
+   ],
+   [
+    "asrv",
+    1,
+    1
+   ],
+   [
+    "muscolo",
+    1,
+    1
+   ],
+   [
+    "on",
+    1,
+    1
+   ],
+   [
+    "skullpig",
+    1,
+    1
+   ],
+   [
+    "a7",
+    1,
+    0
+   ],
+   [
+    "mihak",
+    1,
+    0
+   ]
+  ],
+  "users": 8
  }
 }
