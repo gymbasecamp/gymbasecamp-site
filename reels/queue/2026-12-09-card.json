@@ -12,7 +12,7 @@
  "platforms": [
   "instagram"
  ],
- "approved": false,
+ "approved": true,
  "meta": {
   "format": "card",
   "sport": "9개 종목",
