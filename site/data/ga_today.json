@@ -1,16 +1,16 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "events": {
   "first_visit": 1,
-  "page_view": 4,
+  "page_view": 1,
   "scroll": 1,
-  "session_start": 2
+  "session_start": 1,
+  "user_engagement": 2
  },
- "sessions": 2,
+ "sessions": 1,
  "sources": {
-  "(direct)": 1,
-  "instagram": 1
+  "(direct)": 1
  },
- "updated_kst": "2026-12-07 12:21",
- "users": 2
+ "updated_kst": "2026-12-08 16:38",
+ "users": 1
 }

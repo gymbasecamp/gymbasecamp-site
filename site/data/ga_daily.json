@@ -2117,5 +2117,87 @@
    ]
   ],
   "users": 8
+ },
+ "2026-12-07": {
+  "countries": {
+   "Germany": 1,
+   "South Korea": 4
+  },
+  "engaged_sessions": 3,
+  "engagement_sec": 103,
+  "events": {
+   "brand_view": 6,
+   "click": 7,
+   "first_visit": 4,
+   "official_click": 5,
+   "outbound_link_click": 1,
+   "page_view": 7,
+   "pwa_bar_show": 6,
+   "scroll": 4,
+   "session_start": 5,
+   "shop_click": 1,
+   "tower_brand": 6,
+   "user_engagement": 2
+  },
+  "new_users": 4,
+  "sessions": 5,
+  "sources": {
+   "(direct)": 2,
+   "instagram": 2,
+   "l.instagram.com": 1
+  },
+  "top_brands_28d": [
+   [
+    "drix",
+    4,
+    3
+   ],
+   [
+    "gymshark",
+    2,
+    7
+   ],
+   [
+    "uvu",
+    2,
+    3
+   ],
+   [
+    "volante",
+    2,
+    1
+   ],
+   [
+    "nike",
+    1,
+    5
+   ],
+   [
+    "asrv",
+    1,
+    1
+   ],
+   [
+    "brunk",
+    1,
+    1
+   ],
+   [
+    "muscolo",
+    1,
+    1
+   ],
+   [
+    "on",
+    1,
+    1
+   ],
+   [
+    "physical-garments",
+    1,
+    1
+   ]
+  ],
+  "users": 5
  }
 }
