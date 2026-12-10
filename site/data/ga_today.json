@@ -1,19 +1,17 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "events": {
   "first_visit": 3,
-  "mycat_pick": 1,
-  "page_view": 5,
-  "pwa_bar_show": 1,
-  "scroll": 4,
+  "page_view": 3,
+  "scroll": 2,
   "session_start": 3,
-  "user_engagement": 4
+  "user_engagement": 2
  },
  "sessions": 3,
  "sources": {
   "(direct)": 2,
   "instagram": 1
  },
- "updated_kst": "2026-12-09 15:40",
+ "updated_kst": "2026-12-10 19:21",
  "users": 3
 }

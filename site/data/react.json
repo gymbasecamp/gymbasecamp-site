@@ -17,12 +17,6 @@
 "quiz": 0,
 "view": 1
 },
-"borntowin": {
-"compare": 1,
-"official": 0,
-"quiz": 0,
-"view": 0
-},
 "brunk": {
 "compare": 0,
 "official": 1,
@@ -39,13 +33,7 @@
 "compare": 0,
 "official": 2,
 "quiz": 0,
-"view": 7
-},
-"hdex": {
-"compare": 1,
-"official": 0,
-"quiz": 0,
-"view": 0
+"view": 5
 },
 "mihak": {
 "compare": 0,
@@ -63,7 +51,7 @@
 "compare": 0,
 "official": 1,
 "quiz": 0,
-"view": 5
+"view": 1
 },
 "on": {
 "compare": 0,
@@ -89,28 +77,16 @@
 "quiz": 0,
 "view": 1
 },
-"under-armour": {
-"compare": 1,
-"official": 0,
-"quiz": 0,
-"view": 0
-},
 "uvu": {
 "compare": 0,
 "official": 2,
 "quiz": 0,
-"view": 3
+"view": 1
 },
 "volante": {
 "compare": 0,
 "official": 2,
 "quiz": 0,
 "view": 1
-},
-"youngla": {
-"compare": 1,
-"official": 0,
-"quiz": 0,
-"view": 0
 }
 }
