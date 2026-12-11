@@ -12,7 +12,7 @@
  "platforms": [
   "instagram"
  ],
- "approved": true,
+ "approved": false,
  "meta": {
   "format": "card",
   "sport": "9개 종목",
@@ -22,6 +22,7 @@
   "fast": false,
   "cover_style": "NIGHT SCORE",
   "card_type": "저장형 종목별 1위 비교표",
-  "rank_date": "2026-12-07"
+  "rank_date": "2026-12-07",
+  "rescheduled": "12/09 미게시(GitHub 예약 실행 지연으로 날짜 넘어감) → 12/16. 12/11 재계산 순위 동일, 재렌더 없음"
  }
 }

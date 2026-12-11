@@ -107,3 +107,29 @@ def card_last(out, no, action, ask):
     text(d, (CW / 2, 1110), ask, kr(34, False), SUB_M, 'm', -1)
     text(d, (CW / 2, 1250), 'gymbasecamp.kr', mono(30), SUB_M, 'm', 3)
     im.save(out, quality=93); return out
+# ---------- 토요일 '이번 주 순위 변동' (SIGNAL 표지 · 9종목 1위 표) ----------
+def weekly_cover(out, title_kr, title_en, period, score, foot):
+    im = Image.new('RGB', (CW, CH), SIG); d = ImageDraw.Draw(im); f = mono(22)
+    text(d, (70, 84), 'GYM BASECAMP', f, INK, 'l', 4); text(d, (CW - 70, 84), 'WEEKLY — MOVES', f, INK, 'r', 4)
+    for i, l in enumerate(title_kr): text(d, (70, 330 + i * 150), l, kr(124), INK, 'l', -4)
+    text(d, (70, 650), title_en, ital(96), INK, 'l'); text(d, (70, 750), period, bs(72), INK, 'l', 2)
+    d.line((0, SL, CW, SL), fill=INK, width=2)
+    for i in range(0, 101, 2):
+        x = i / 100 * CW; d.line((x, SL, x, SL - (22 if i % 10 == 0 else 10)), fill=INK, width=2 if i % 10 == 0 else 1)
+    for i in range(0, 101, 20): text(d, (min(max(i / 100 * CW, 24), CW - 30), SL + 34), str(i), mono(18), INK, 'm', 2)
+    mx = score / 100 * CW; d.rectangle((mx - 5, SL - 64, mx + 5, SL + 8), fill=BONE)
+    text(d, (70, 1190), foot, f, INK, 'l', 3)
+    text(d, (CW - 110, 1290), '넘겨서', kr(34, False), INK, 'r', -1); d.polygon([(CW - 96, 1268), (CW - 56, 1284), (CW - 96, 1300)], fill=INK)
+    im.save(out, quality=93); return out
+def card_nine(out, no, title_en, sub_kr, rows, foot):
+    """rows: [(종목, 브랜드, 점수, 상태)] 9행, BONE"""
+    im = card_canvas(True); d = ImageDraw.Draw(im); labels(d, CW, 84, no, True)
+    text(d, (70, 220), title_en, ital(104), INK, 'l'); text(d, (70, 280), sub_kr, kr(34, False), SUB_L, 'l', -1)
+    y = 320
+    for sp, brand, sc, st in rows:
+        d.line((70, y, CW - 70, y), fill=(200, 195, 184), width=2)
+        text(d, (70, y + 62), sp, kr(34), INK, 'l', -1); text(d, (320, y + 68), brand, bs(60), INK, 'l', 1)
+        text(d, (840, y + 68), f'{sc:.1f}', bs(60), SIG_L, 'r', 1)
+        text(d, (CW - 70, y + 60), st, kr(26, False), SIG_L if st == 'NEW' else SUB_L, 'r', 0); y += 100
+    d.line((70, y, CW - 70, y), fill=(200, 195, 184), width=2); text(d, (70, 1290), foot, mono(20), SUB_L, 'l', 3)
+    im.save(out, quality=93); return out
