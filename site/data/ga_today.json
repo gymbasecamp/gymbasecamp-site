@@ -1,16 +1,23 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "events": {
-  "first_visit": 1,
-  "page_view": 1,
-  "scroll": 1,
-  "session_start": 1,
-  "user_engagement": 2
+  "brand_view": 2,
+  "click": 2,
+  "first_visit": 5,
+  "mycat_pick": 5,
+  "official_click": 2,
+  "page_view": 5,
+  "pwa_bar_show": 2,
+  "scroll": 4,
+  "session_start": 5,
+  "tower_brand": 2,
+  "user_engagement": 3
  },
- "sessions": 1,
+ "sessions": 5,
  "sources": {
-  "(direct)": 1
+  "(direct)": 1,
+  "instagram": 4
  },
- "updated_kst": "2026-12-12 20:49",
- "users": 1
+ "updated_kst": "2026-12-13 18:37",
+ "users": 5
 }

@@ -33,7 +33,7 @@
 "compare": 0,
 "official": 2,
 "quiz": 0,
-"view": 3
+"view": 2
 },
 "mihak": {
 "compare": 0,
@@ -47,12 +47,6 @@
 "quiz": 0,
 "view": 1
 },
-"nike": {
-"compare": 0,
-"official": 0,
-"quiz": 0,
-"view": 1
-},
 "on": {
 "compare": 0,
 "official": 1,
@@ -62,12 +56,6 @@
 "physical-garments": {
 "compare": 0,
 "official": 1,
-"quiz": 0,
-"view": 1
-},
-"reebok": {
-"compare": 0,
-"official": 0,
 "quiz": 0,
 "view": 1
 },
