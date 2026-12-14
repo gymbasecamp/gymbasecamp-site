@@ -5,7 +5,7 @@
  "platforms": [
   "instagram"
  ],
- "approved": false,
+ "approved": true,
  "meta": {
   "format": "contest",
   "sport": "컴프레션·기능성",
