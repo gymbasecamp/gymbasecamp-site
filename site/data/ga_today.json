@@ -1,35 +1,8 @@
 {
- "date": "2026-12-14",
- "events": {
-  "brand_view": 5,
-  "click": 5,
-  "filter_use": 1,
-  "first_visit": 2,
-  "home_other": 1,
-  "official_click": 2,
-  "outbound_link_click": 1,
-  "page_view": 6,
-  "pwa_bar_show": 1,
-  "pwa_open": 2,
-  "quiz_complete": 1,
-  "quiz_open": 1,
-  "scroll": 5,
-  "search": 3,
-  "search_open": 2,
-  "search_result_click": 1,
-  "search_submit": 1,
-  "session_start": 4,
-  "shop_click": 1,
-  "tower_brand": 3,
-  "user_engagement": 2
- },
- "sessions": 4,
- "sources": {
-  "(direct)": 1,
-  "(not set)": 1,
-  "homescreen": 2,
-  "instagram": 1
- },
- "updated_kst": "2026-12-14 18:59",
- "users": 3
+ "date": "2026-12-16",
+ "events": {},
+ "sessions": 0,
+ "sources": {},
+ "updated_kst": "2026-12-16 01:00",
+ "users": 0
 }
