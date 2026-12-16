@@ -1,11 +1,30 @@
 {
- "at_kst": "2026-12-16 01:13",
+ "at_kst": "2026-12-16 18:57",
  "account": {
   "username": "gymbasecamp.kr",
   "followers_count": 299,
-  "media_count": 43
+  "media_count": 45
  },
  "media": [
+  {
+   "id": "18004398006018968",
+   "timestamp": "2026-12-15T22:14:10+0000",
+   "media_type": "CAROUSEL_ALBUM",
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dg_E4GSIcQQ/",
+   "like_count": 0,
+   "comments_count": 0,
+   "title": "내 종목 1위, 한 장에 저장 — 9개 종목 운동복 1위 한눈에 🔖",
+   "insights": {
+    "reach": 0,
+    "views": 29,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0
+   }
+  },
   {
    "id": "18656873140022477",
    "timestamp": "2026-12-15T08:39:22+0000",
@@ -17,7 +36,7 @@
    "title": "컴프레션 운동복 1위는? 5개 브랜드를 랩 테스트에 올렸습니다 🧪",
    "insights": {
     "reach": 0,
-    "views": 123,
+    "views": 128,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -38,7 +57,7 @@
    "title": "크로스핏 운동복 1위는? 5명이 WOD로 붙었습니다 🏋️",
    "insights": {
     "reach": 0,
-    "views": 3817,
+    "views": 3824,
     "likes": 5,
     "comments": 0,
     "shares": 10,
@@ -78,7 +97,7 @@
    "title": "하이록스 운동복 1위는? 120분 − 점수 = 레이스 기록 🏁",
    "insights": {
     "reach": 0,
-    "views": 1304,
+    "views": 1307,
     "likes": 0,
     "comments": 0,
     "shares": 2,
@@ -99,7 +118,7 @@
    "title": "요가·필라테스복 1위는? 5명이 플로우 대결을 펼쳤다 🧘",
    "insights": {
     "reach": 0,
-    "views": 206,
+    "views": 209,
     "likes": 1,
     "comments": 0,
     "shares": 0,
@@ -160,7 +179,7 @@
    "title": "헬스 운동복 1위, 맞혀보세요 — 5위부터 공개 💪",
    "insights": {
     "reach": 0,
-    "views": 178,
+    "views": 181,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -200,7 +219,7 @@
    "title": "겨울 러닝 풀세트, 순위로 짜기 🏃‍♂️❄️",
    "insights": {
     "reach": 0,
-    "views": 44,
+    "views": 46,
     "likes": 2,
     "comments": 0,
     "shares": 0,
@@ -280,7 +299,7 @@
    "title": "크로스핏복 1위, 맞혀보세요 — 5위부터 공개 🏋️",
    "insights": {
     "reach": 0,
-    "views": 327,
+    "views": 333,
     "likes": 3,
     "comments": 0,
     "shares": 0,
