@@ -1,8 +1,16 @@
 {
  "date": "2026-12-16",
- "events": {},
- "sessions": 0,
- "sources": {},
- "updated_kst": "2026-12-16 01:00",
- "users": 0
+ "events": {
+  "first_visit": 1,
+  "page_view": 1,
+  "scroll": 1,
+  "session_start": 1,
+  "user_engagement": 2
+ },
+ "sessions": 1,
+ "sources": {
+  "(direct)": 1
+ },
+ "updated_kst": "2026-12-16 18:48",
+ "users": 1
 }
