@@ -41,19 +41,7 @@
 "quiz": 0,
 "view": 2
 },
-"mihak": {
-"compare": 0,
-"official": 1,
-"quiz": 0,
-"view": 0
-},
 "muscolo": {
-"compare": 0,
-"official": 1,
-"quiz": 0,
-"view": 1
-},
-"on": {
 "compare": 0,
 "official": 1,
 "quiz": 0,
@@ -88,11 +76,5 @@
 "official": 1,
 "quiz": 0,
 "view": 2
-},
-"volante": {
-"compare": 0,
-"official": 2,
-"quiz": 0,
-"view": 1
 }
 }
