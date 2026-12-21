@@ -11,7 +11,7 @@ window.__story=function(S){
     if(S.hook&&t<2.4){ const a=Math.min(e(t/.12),e((2.4-t)/.25)); x.globalAlpha=a; x.font=`800 58px ${KR}`; x.textAlign='center';
       const tw=x.measureText(S.hook).width, bw=tw+80, bh=96, bx=(W0-bw)/2, by=820; x.fillStyle=BONE; x.fillRect(bx,by,bw,bh); x.fillStyle=SIG; x.fillRect(bx,by,10,bh);
       x.fillStyle=INK; x.fillText(S.hook,W0/2+4,by+66); x.globalAlpha=1; }
-    const s0=TOT-(window.END_T||3.2)-2.2; if(S.next&&t>s0){ const a=e((t-s0)/.35); x.globalAlpha=a; const f=`800 40px ${KR}`; const L=wrap(S.next,f,W0-200); const h=96+L.length*56+(S.ask?60:0);
+    const s0=TOT-(window.END_T||3.2)-(window.NEXT_LEAD||2.2); if(S.next&&t>s0){ const a=e((t-s0)/.35); x.globalAlpha=a; const f=`800 40px ${KR}`; const L=wrap(S.next,f,W0-200); const h=96+L.length*56+(S.ask?60:0);
       const y=1240-h/2; x.fillStyle='rgba(14,19,34,.95)'; x.fillRect(60,y,W0-120,h); x.strokeStyle='rgba(241,237,228,.35)'; x.lineWidth=2; x.strokeRect(60,y,W0-120,h);
       x.textAlign='center'; x.font=`400 24px ${MONO}`; x.letterSpacing='8px'; x.fillStyle=SUB; x.fillText('NEXT — EP.'+(S.ep+1),W0/2,y+48); x.letterSpacing='0px';
       x.font=f; x.fillStyle=BONE; L.forEach((l,i)=>x.fillText(l,W0/2,y+104+i*56)); if(S.ask){ x.font=`700 30px ${KR}`; x.fillStyle=MID; x.fillText(S.ask,W0/2,y+104+L.length*56+14); } }

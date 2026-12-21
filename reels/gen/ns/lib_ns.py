@@ -79,9 +79,9 @@ def card_table(out, no, title_en, sub_kr, rows, light=True, foot=None):
         text(d, (70, y + rh * .62), lab, kr(36), fg, 'l', -1)
         if note: text(d, (70, y + rh * .62 + 38), note, mono(20), sub, 'l', 2)
         text(d, (470, y + rh * .68), brand, bs(78), fg, 'l', 1)
-        text(d, (CW - 70, y + rh * .68), f'{sc:.1f}', bs(78), sg, 'r', 1)
+        text(d, (CW - 70, y + rh * .68), f'{sc:.1f}', bs(78), sg if i == 0 else fg, 'r', 1)
         bx0, bx1 = 470, CW - 70; by = y + rh - 20
-        d.rectangle((bx0, by, bx1, by + 6), fill=(214, 209, 198) if light else (30, 38, 60)); d.rectangle((bx0, by, bx0 + (bx1 - bx0) * sc / 100, by + 6), fill=sg)
+        d.rectangle((bx0, by, bx1, by + 6), fill=(214, 209, 198) if light else (30, 38, 60)); d.rectangle((bx0, by, bx0 + (bx1 - bx0) * sc / 100, by + 6), fill=sg if i == 0 else fg)
         y += rh
     d.line((70, y, CW - 70, y), fill=(200, 195, 184) if light else (40, 48, 70), width=2)
     if foot: text(d, (70, 1290), foot, mono(20), sub, 'l', 3)
