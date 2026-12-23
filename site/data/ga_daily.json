@@ -3166,5 +3166,83 @@
    ]
   ],
   "users": 4
+ },
+ "2026-12-22": {
+  "countries": {
+   "(not set)": 1,
+   "South Korea": 1,
+   "United Kingdom": 1
+  },
+  "engaged_sessions": 2,
+  "engagement_sec": 103,
+  "events": {
+   "brand_view": 2,
+   "first_visit": 3,
+   "page_view": 4,
+   "quiz_open": 1,
+   "scroll": 3,
+   "search": 1,
+   "search_open": 1,
+   "session_start": 3,
+   "user_engagement": 2
+  },
+  "new_users": 3,
+  "sessions": 3,
+  "sources": {
+   "(direct)": 3
+  },
+  "top_brands_28d": [
+   [
+    "drix",
+    3,
+    5
+   ],
+   [
+    "reebok",
+    3,
+    3
+   ],
+   [
+    "gymshark",
+    2,
+    2
+   ],
+   [
+    "a7",
+    2,
+    1
+   ],
+   [
+    "uvu",
+    2,
+    1
+   ],
+   [
+    "vermann-apparel",
+    1,
+    2
+   ],
+   [
+    "asrv",
+    1,
+    1
+   ],
+   [
+    "brunk",
+    1,
+    1
+   ],
+   [
+    "muscolo",
+    1,
+    1
+   ],
+   [
+    "physical-garments",
+    1,
+    1
+   ]
+  ],
+  "users": 3
  }
 }
