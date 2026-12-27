@@ -23,6 +23,7 @@
   </div>
 </div>
 
+<div class="xm-wire" id="xmWire" aria-hidden="true" hidden></div>
 <main id="app"></main>
 
 <div class="tray" id="tray" hidden>
@@ -351,8 +352,8 @@ function viewHome(){
   const others=CATN.filter(x=>x!==c).map(x=>{ const b=evCatList(x)[0]; return b?`<a class="bh-o" href="#rank-${EV_SLUG[x]}" data-track="home_other" data-brand="${esc(b.en)}"><span><small>${esc(evS(x))}</small><b>${esc(b.en)}</b></span><em>${evScore(b,x)}</em></a>`:''; }).join('');
   const rc=recents().slice(0,6), fv=favs().slice(0,6);
   const mini=(ids,label)=>ids.length?`<section class="bh-sec"><h2 class="bh-h">${label}</h2><div class="bh-mini">${ids.map(id=>{const b=byId[id];return `<a href="#b-${b.id}" data-track="home_mini" data-brand="${esc(b.en)}">${esc(b.en)}</a>`;}).join('')}</div></section>`:'';
-  return `<div class="bh wrap">
-  <section class="bh-hero"><p class="bh-eye">${ko?'내 종목':'MY SPORT'} · ${esc(evS(c))} ★</p>
+  return `<div class="bh wrap${xm()?' xm':''}">${xmHero()}
+  <section class="bh-hero">${xmLine(ko)}<p class="bh-eye">${ko?'내 종목':'MY SPORT'} · ${esc(evS(c))} ★</p>
     <h1 class="bh-h1">${ko?`오늘 ${esc(evS(c))}복 1위는<br><em>${esc(top?top.en:'—')}</em>${top?'예요':''}`:`Today's ${esc(evS(c))} #1:<br><em>${esc(top?top.en:'—')}</em>`}</h1>
     <p class="bh-tag">Scored, not sold.</p>
     <p class="bh-sub">${ko?`${BRANDS.length}개 브랜드 · 9개 종목 · 100점 채점 · 매일 다시 계산 · 광고 없는 순위`:`${BRANDS.length} brands · 9 sports · 100-pt score · updated daily · no ads in ranks`}</p></section>
@@ -601,12 +602,27 @@ function picksHTML(c){ const ko=lang==='ko'; const L={top:ko?'종목 1위':'Top 
   const why=o=>o.k==='top'?(ko?`${evScore(o.b,c)}점 · 최고 점수`:`${evScore(o.b,c)} pts · highest score`):o.k==='budget'?(ko?`TOP10 중 가장 낮은 시작가 · 약 ${priceMin(o.b)}만원부터`:`Lowest starting price in top 10 · from ~₩${Math.round(priceMin(o.b)*10000).toLocaleString()}`):(ko?`국내 공식몰 · ${o.b.rk[c]}위 ${evScore(o.b,c)}점`:`Korean official store · #${o.b.rk[c]}`);
   const ps=sportPicks(c); if(ps.length<2) return '';
   return `<div class="pk">${ps.map(o=>`<div class="pk-c pk-${o.k}"><p class="pk-l">${L[o.k]}</p><a class="pk-b" href="#b-${o.b.id}" data-track="pick_brand" data-brand="${esc(o.b.en)}" data-from="pick_${o.k}">${esc(o.b.en)}</a><p class="pk-w">${why(o)}</p><a class="pk-go" href="${esc(ou(o.b.url))}" target="_blank" rel="noopener" data-track="official_click" data-brand="${esc(o.b.en)}" data-from="pick_${o.k}">${ko?'공식몰 ↗':'Store ↗'}</a></div>`).join('')}</div>`; }
+/* 연말·새해 장식: 1=연말(~12/31), 2=새해(1/1~1/5), 0=끝. 한국 시간 1/6 0시에 저절로 사라진다. */
+const XM_NY=Date.parse('2027-01-01T00:00:00+09:00'), XM_END=Date.parse('2027-01-06T00:00:00+09:00');
+const xm=()=>{ const n=Date.now(); return n>=XM_END?0:n>=XM_NY?2:1; };
+const xmDays=()=>Math.ceil((XM_NY-Date.now())/864e5);
+/* 전구 9개 = 종목 9개. 내 종목 전구만 주황. */
+function xmWire(){ const w=document.getElementById('xmWire'); if(!w) return; if(!xm()){ w.hidden=true; w.textContent=''; return; }
+  const c=myCat(); w.hidden=false;
+  if(!w.children.length) w.innerHTML=CATN.map((x,i)=>`<i style="--d:${(i*1.7%4).toFixed(1)}s"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 1Q50 27 100 1"/></svg><b></b></i>`).join('');
+  CATN.forEach((x,i)=>w.children[i].classList.toggle('on',x===c)); }
+const XM_SNOW=Array.from({length:30},(_,i)=>{ const f=(a)=>(i*a)%1, z=2+f(.618)*3; return `<i style="left:${(f(.7549)*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.25+f(.41)*.5).toFixed(2)};--x:${(f(.33)*50-25).toFixed(0)}px;--t:${(9+f(.57)*9).toFixed(1)}s;--d:-${(f(.873)*18).toFixed(1)}s"></i>`; }).join('');
+const XM_TREE=(()=>{ const L=[[60,50],[47,72],[72,80],[38,104],[61,110],[84,118],[29,142],[56,150],[90,147]];
+  return `<svg class="xm-tree" viewBox="0 0 120 190"><path class="xm-l" d="M60 22L82 62H72L94 100H82L110 156H10L38 100H26L48 62H38Z"/><path class="xm-l" d="M53 156V174H67V156"/><path class="xm-g" d="M42 68Q62 78 77 64M31 108Q62 122 90 100M20 148Q66 160 100 138"/>${L.map(([x,y],i)=>`<circle class="xm-b" style="--d:${(i*1.3%4).toFixed(1)}s" cx="${x}" cy="${y}" r="2.6"/>`).join('')}<path class="xm-s" d="M60 4L63.4 13.3L73.3 13.7L65.5 19.8L68.2 29.3L60 23.8L51.8 29.3L54.5 19.8L46.7 13.7L56.6 13.3Z"/></svg>`; })();
+function xmHero(){ return xm()?`<div class="xm-sky" aria-hidden="true">${XM_SNOW}</div><div class="xm-treew" aria-hidden="true">${XM_TREE}</div>`:''; }
+function xmLine(ko){ const s=xm(); if(!s) return ''; const d=xmDays();
+  return `<p class="xm-line"><b>${s===1?(ko?`2027까지 D-${d}`:`${d} day${d>1?'s':''} to 2027`):(ko?'2027 새해':'Happy 2027')}</b><span>${s===1?(ko?'새해 첫 운동, 뭐 입을까요?':'What will you train in first?'):(ko?'새해 첫 운동복, 점수로 고르세요':'Start the year in the right kit')}</span></p>`; }
 function viewSeason(){
-  const now=new Date(); if(now>new Date('2027-01-06T00:00:00+09:00')) return '';
+  if(!xm()) return '';
   const ko=lang==='ko';
   const cards=CATN.map(c=>{ const b=evCatList(c)[0]; if(!b) return ''; const sc=evScore(b,c);
     return `<div class="ss-card"><p class="ss-c">${esc(evS(c))} <span>${ko?'1위':'#1'}</span></p><a class="ss-b" href="#b-${b.id}" data-track="season_brand" data-brand="${esc(b.en)}">${esc(b.en)}</a><p class="ss-p">${esc(sc)}${ko?'점':' pts'}${b.price&&ko?` · ${esc(b.price.replace(/\s*\(.*$/,''))}`:''}</p><a class="ss-go" href="${esc(ou(b.url))}" target="_blank" rel="noopener" data-track="official_click" data-brand="${esc(b.en)}" data-from="season">${ko?'공식몰에서 세일 확인 ↗':'Check sale at store ↗'}</a></div>`; }).join('');
-  return `<section class="ss"><div class="wrap"><p class="ss-eye">${ko?'블프 · 연말 쇼핑 시즌':'HOLIDAY SALE SEASON'}</p><h2>${ko?'종목별 1위, 공식몰에서 바로':'Each sport\'s #1 — straight to the store'}</h2><p class="ss-sub">${ko?'세일·쿠폰은 브랜드마다 기간이 달라요. 가격대는 사이트에 기록된 값이고, 최종 가격은 공식몰에서 확인하세요.':'Sales differ by brand. Prices are what we recorded — check the store for the final price.'}</p><div class="ss-grid">${cards}</div></div></section>`;
+  return `<section class="ss"><div class="wrap"><p class="ss-eye">${xm()===2?(ko?'새해 운동 시작':'NEW YEAR, NEW KIT'):(ko?'연말 · 새해 쇼핑':'YEAR-END PICKS')}</p><h2>${ko?'종목별 1위, 공식몰에서 바로':'Each sport\'s #1 — straight to the store'}</h2><p class="ss-sub">${ko?'세일·쿠폰은 브랜드마다 기간이 달라요. 가격대는 사이트에 기록된 값이고, 최종 가격은 공식몰에서 확인하세요.':'Sales differ by brand. Prices are what we recorded — check the store for the final price.'}</p><div class="ss-grid">${cards}</div></div></section>`;
 }
 function viewHomeRest(){
   const t=T(); const nKR=BRANDS.filter(b=>b.origin==='국내').length;
@@ -1141,7 +1157,7 @@ function render(){
   stopAura(); if(key==='home') initRange(); else stopRange();
   document.querySelectorAll('[data-nav]').forEach(a=>{ if(a.dataset.nav===key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   try{ const na=document.querySelector('.nav [aria-current="page"]'), nv=na&&na.parentElement; if(nv&&nv.scrollWidth>nv.clientWidth+2){ const r=na.getBoundingClientRect(), q=nv.getBoundingClientRect(); if(r.left<q.left||r.right>q.right) nv.scrollLeft+=r.left-q.left-(q.width-r.width)/2; } }catch(e){}
-  syncCmp(); markAff();
+  syncCmp(); markAff(); xmWire();
 }
 function markAff(){ if(!AFFTO.size) return; document.querySelectorAll('a[href]').forEach(a=>{ if(AFFTO.has(a.href)&&!a.dataset.aff){ a.dataset.aff='1'; a.rel='sponsored noopener'; a.title=(lang==='ko'?'제휴 링크 · 가격은 같아요':'Affiliate link · same price'); } }); }
 function route(){
