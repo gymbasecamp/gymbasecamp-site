@@ -2,17 +2,21 @@ name: Reels auto publish
 on:
   # 2026-11-27 재가동 (11/23 중지 → 지훈 지시 "자동 업로드 다시 진행, 전날 23시 점검 OK 한 것만") — 승인 안 된 큐는 publish.py가 건너뜀
   schedule:
-    - cron: '17 11 * * *'     # 매일 20:17 KST 예약 → GitHub 지연(약 45분) 감안해 실제 21:00 전후 게시 (2026-11-20: 팔로워 활동 최고 21~24시 — 인사이트 기준)
-    - cron: '47 2 * * *'      # 매일 11:47 KST 예약 → 실제 12:30~12:40 점심 게시물(월·수·금 카드뉴스, 그 외 짧은 릴스)
+    # 2026-12-28: 예약 실행이 5~6시간씩 밀려서, 하루 여러 번 깨우고 실제 게시 시각은 reels/slot.py 가 정한다(카드 12:30, 릴스 21:00 KST)
+    - cron: '23 1,3,5,7,8,9,10,11,12,13,19,21,23 * * *'
   workflow_dispatch: {}
   push:
     branches: [main]
     paths: ['.github/publish-run']
+concurrency:
+  group: publish
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,11 +32,19 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           if [ -s .github/publish-date ] && [ "${{ github.event_name }}" = "push" ]; then export PUBLISH_DATE=$(cat .github/publish-date); [ -s .github/publish-kind ] && export PUBLISH_KIND=$(cat .github/publish-kind); fi
-          case "${{ github.event.schedule }}" in "47 2 * * *") export PUBLISH_KIND=card;; "") ;; *) export PUBLISH_KIND=reel;; esac
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            git pull -q --ff-only
+            read -r DAY KIND WAIT <<< "$(python3 reels/slot.py)" || true
+            if [ -z "$DAY" ]; then echo "지금 올릴 것 없음"; exit 0; fi
+            echo "대상 $DAY $KIND, 대기 ${WAIT}초"; sleep "$WAIT"
+            git pull -q --ff-only
+            export PUBLISH_DATE=$DAY PUBLISH_KIND=$KIND
+          fi
+          export PUB_SHA=$(git rev-parse HEAD)
           python3 reels/publish.py
       - name: Commit log
         run: |
           git config user.name "gymbasecamp-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A reels
-          git diff --cached --quiet || (git commit -m "릴스 업로드 기록 $(date -u +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "릴스 업로드 기록 $(date -u +%F)" && git pull -q --rebase && git push)

@@ -19,7 +19,7 @@ item = json.load(open(q, encoding='utf-8'))
 if item.get('approved') is False:
     print('not approved yet — skip', day); sys.exit(0)
 video = item.get('video', ''); plats = item.get('platforms', ['instagram', 'youtube'])
-sha = os.environ.get('GITHUB_SHA', 'main')
+sha = os.environ.get('PUB_SHA') or os.environ.get('GITHUB_SHA', 'main')
 public_url = f'https://cdn.jsdelivr.net/gh/gymbasecamp/gymbasecamp-site@{sha}/{video}'
 result = {'date': day, 'video_url': public_url}
 
