@@ -121,7 +121,7 @@ def weekly_cover(out, title_kr, title_en, period, score, foot):
     text(d, (70, 1190), foot, f, INK, 'l', 3)
     text(d, (CW - 110, 1290), '넘겨서', kr(34, False), INK, 'r', -1); d.polygon([(CW - 96, 1268), (CW - 56, 1284), (CW - 96, 1300)], fill=INK)
     im.save(out, quality=93); return out
-def card_nine(out, no, title_en, sub_kr, rows, foot):
+def card_nine(out, no, title_en, sub_kr, rows, foot, score_col=None):
     """rows: [(종목, 브랜드, 점수, 상태)] 9행, BONE"""
     im = card_canvas(True); d = ImageDraw.Draw(im); labels(d, CW, 84, no, True)
     text(d, (70, 220), title_en, ital(104), INK, 'l'); text(d, (70, 280), sub_kr, kr(34, False), SUB_L, 'l', -1)
@@ -129,7 +129,7 @@ def card_nine(out, no, title_en, sub_kr, rows, foot):
     for sp, brand, sc, st in rows:
         d.line((70, y, CW - 70, y), fill=(200, 195, 184), width=2)
         text(d, (70, y + 62), sp, kr(34), INK, 'l', -1); text(d, (320, y + 68), brand, bs(60), INK, 'l', 1)
-        text(d, (840, y + 68), f'{sc:.1f}', bs(60), SIG_L, 'r', 1)
+        text(d, (840, y + 68), f'{sc:.1f}', bs(60), score_col or SIG_L, 'r', 1)
         text(d, (CW - 70, y + 60), st, kr(26, False), SIG_L if st == 'NEW' else SUB_L, 'r', 0); y += 100
     d.line((70, y, CW - 70, y), fill=(200, 195, 184), width=2); text(d, (70, 1290), foot, mono(20), SUB_L, 'l', 3)
     im.save(out, quality=93); return out
