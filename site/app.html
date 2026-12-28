@@ -1326,7 +1326,8 @@ const PWA=(()=>{
     views++;
     if(!can()||!(ios||android)) return;
     if(/^#b-/.test(location.hash)) return; // 상세 화면엔 공식몰 고정 버튼이 있어 겹치지 않게
-    const until=+ls.get('gb_pwa_dismiss')||0; if(Date.now()<until) return;
+    if(Date.now()<(+ls.get('gb_pwa_x2')||0)) return; // ✕ 누르면 7일 숨김
+    if((+ls.get('gb_pwa_dismiss')||0)-Date.now()>30*864e5) return; // 예전에 설치까지 끝낸 사람
     if(views<2) return;
     const tray=document.getElementById('tray'); if(tray&&!tray.hidden) return;
     const b=document.getElementById('pwaBar'); if(!b.hidden) return;
@@ -1339,11 +1340,11 @@ const PWA=(()=>{
     window.addEventListener('appinstalled',()=>{ track('pwa_installed',{env}); deferred=null; hideBar(); close(); ls.set('gb_pwa_dismiss',String(Date.now()+365*864e5)); });
     document.getElementById('ftInstall').addEventListener('click',e=>{ e.preventDefault(); install('footer'); });
     document.getElementById('pwaBarGo').addEventListener('click',()=>install('bar'));
-    document.getElementById('pwaBarX').addEventListener('click',()=>{ hideBar(); ls.set('gb_pwa_dismiss',String(Date.now()+14*864e5)); track('pwa_bar_close',{env}); });
+    document.getElementById('pwaBarX').addEventListener('click',()=>{ hideBar(); ls.set('gb_pwa_x2',String(Date.now()+7*864e5)); track('pwa_bar_close',{env}); });
     document.getElementById('pwaClose').addEventListener('click',close);
     document.getElementById('pwaOv').addEventListener('click',e=>{ if(e.target.id==='pwaOv') close(); });
     window.addEventListener('hashchange',()=>{ if(/^#b-/.test(location.hash)) hideBar(); setTimeout(maybeBar,1200); });
-    setTimeout(maybeBar,25000);
+    setTimeout(maybeBar,3000); // 2026-12-28: 25초 → 3초(평균 체류가 짧아 대부분 못 봤음)
     sync();
     try{ const u=new URL(location.href); if(u.searchParams.get('pwa')==='1'){ u.searchParams.delete('pwa'); history.replaceState(history.state,'',u.toString()); if(!inapp&&can()){ track('pwa_handoff',{env}); setTimeout(()=>{ if(deferred) install('handoff'); else sheet(); },900); } } }catch(e){}
   }
