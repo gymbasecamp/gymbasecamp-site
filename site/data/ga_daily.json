@@ -3533,5 +3533,80 @@
    ]
   ],
   "users": 2
+ },
+ "2026-12-27": {
+  "countries": {
+   "(not set)": 1,
+   "South Korea": 7,
+   "Sweden": 1
+  },
+  "engaged_sessions": 3,
+  "engagement_sec": 97,
+  "events": {
+   "first_visit": 8,
+   "page_view": 10,
+   "pwa_bar_show": 2,
+   "pwa_open": 1,
+   "scroll": 9,
+   "session_start": 10,
+   "user_engagement": 2
+  },
+  "new_users": 8,
+  "sessions": 10,
+  "sources": {
+   "(direct)": 4,
+   "homescreen": 2,
+   "instagram": 2,
+   "l.threads.com": 1,
+   "m.facebook.com": 1
+  },
+  "top_brands_28d": [
+   [
+    "carmid",
+    3,
+    6
+   ],
+   [
+    "reebok",
+    3,
+    3
+   ],
+   [
+    "drix",
+    2,
+    4
+   ],
+   [
+    "gymshark",
+    2,
+    2
+   ],
+   [
+    "vermann-apparel",
+    1,
+    2
+   ],
+   [
+    "a7",
+    1,
+    1
+   ],
+   [
+    "brunk",
+    1,
+    1
+   ],
+   [
+    "muscolo",
+    1,
+    1
+   ],
+   [
+    "physical-garments",
+    1,
+    1
+   ]
+  ],
+  "users": 9
  }
 }
