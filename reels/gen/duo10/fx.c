@@ -1,0 +1,4 @@
+ /* golden dust */
+ for(int i=0;i<260;i++){float a=hsh(i,1,5),b=hsh(i,2,5),c=hsh(i,3,5);V p=VV((a-.5f)*7+.25f*sinf(T*.5f+i),.1f+c*3.4f+.12f*sinf(T*.7f+i*2),mx(3.6f,-4.2f,b));p.x+=.12f*T;float dz=len(sub(p,cp));if(dz<.7f)continue;float bl=fabsf(1/dz-1/5.f)*8;float al=.55f*dw/(1+bl*bl*.05f);sprite(p,.004f+.004f*hsh(i,9,5),bl,VV(1.9f,.95f,.42f),al*(.4f+.6f*fabsf(sinf(T*1.4f+i))),0);}
+ if(burstT>=0)for(int i=0;i<150;i++){float a=hsh(i,1,8)*6.283f,v=.5f+1.9f*hsh(i,2,8),u=(hsh(i,3,8)-.35f)*2.6f;float b=burstT;float dr=(1-expf(-b*3))/3;V p=VV(burstP.x+cosf(a)*v*dr*1.5f,burstP.y+u*dr*1.5f-1.3f*b*b,burstP.z+sinf(a)*v*dr);sprite(p,.006f+.011f*hsh(i,4,8),.6f,i%3?VV(2.6f,1.7f,.85f):VV(3.f,.75f,.2f),1-ss(.45f,1.2f,b),0);}
+ if(burstT>=0&&burstT<.3f)sprite(burstP,.25f+1.3f*burstT,0,VV(2.4f,1.2f,.5f),(1-burstT/.3f)*.9f,2);

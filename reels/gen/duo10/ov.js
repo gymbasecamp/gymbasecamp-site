@@ -1,0 +1,4 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/ov.html');await p.evaluate(()=>Promise.all(["40px BS","40px GM","900 40px 'Noto Sans CJK KR'","700 40px 'Noto Sans CJK KR'"].map(f=>document.fonts.load(f,'가1'))));
+fs.mkdirSync('o',{recursive:true});const a=process.argv[2]==='all'?[...Array(498).keys()].map(i=>i/30+.0005):process.argv.slice(2).map(Number);
+for(let i=0;i<a.length;i++){const u=await p.evaluate(t=>{t<0?C():F(t);return document.getElementById('c').toDataURL('image/png')},a[i]);fs.writeFileSync('o/'+(process.argv[2]==='all'?String(i).padStart(4,'0'):'k'+i)+'.png',Buffer.from(u.split(',')[1],'base64'))}await b.close()})();
