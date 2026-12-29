@@ -5,7 +5,7 @@
  "platforms": [
   "instagram"
  ],
- "approved": true,
+ "approved": false,
  "meta": {
   "format": "contest",
   "sport": "HYROX",
