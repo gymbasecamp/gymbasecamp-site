@@ -1,0 +1,27 @@
+{
+ "images": [
+  "reels/cards/2027-01-02/s1.jpg",
+  "reels/cards/2027-01-02/s2.jpg",
+  "reels/cards/2027-01-02/s3.jpg",
+  "reels/cards/2027-01-02/s4.jpg",
+  "reels/cards/2027-01-02/s5.jpg",
+  "reels/cards/2027-01-02/s6.jpg"
+ ],
+ "caption": "헬스장 첫날, 뭘 입고 가야 할지 몰라서 미룬 적 있나요? 🏋️\n\n첫날은 네 가지만 보면 돼요.\n01 상의 — 땀 나면 빨리 마르는 소재\n02 하의 — 앉았다 일어나도 편한 것\n03 신발 — 바닥이 납작한 운동화\n04 가방 — 수건·물병·여벌 티 한 장\n\n💾 저장해 두고 가방 쌀 때 확인하세요.\n👉 내 종목 운동복 순위: 프로필 링크 gymbasecamp.kr\n💬 첫 헬스장에서 제일 고민됐던 건 뭐였나요?\n\n#헬스장첫날 #헬스초보 #운동복 #새해운동 #GYMBASECAMP",
+ "platforms": [
+  "instagram"
+ ],
+ "approved": false,
+ "meta": {
+  "format": "howto",
+  "topic": "헬스장 첫날 준비물 4가지(상의·하의·신발·가방)",
+  "sport": "헬스",
+  "ep": null,
+  "hook": "헬스장 첫날, 뭘 입고 가요?",
+  "length_s": null,
+  "generator": "gen/ladder75 card engine (3D 렌더 장면 + HTML)",
+  "cover_style": "NIGHT SCORE",
+  "card_type": "howto_first_day",
+  "sources": "일반 운동복 선택 상식, 수치·순위 없음"
+ }
+}

@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:BS;src:url(file:///home/claude/gymbasecamp-site/reels/gen/fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:GM;src:url(file:///home/claude/gymbasecamp-site/reels/gen/fonts/GeistMono-Regular.ttf)}
+@font-face{font-family:CI;src:url(file:///home/claude/gymbasecamp-site/reels/gen/fonts/CrimsonText-Italic.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;font-family:'Noto Sans CJK KR';position:relative}
+.ink{background:#080B14;color:#F1EDE4}.bone{background:#F1EDE4;color:#080B14}
+.top{position:absolute;left:60px;right:60px;top:56px;display:flex;justify-content:space-between;font:400 22px GM;letter-spacing:.14em}
+.ink .top{color:#8E9BB8}.bone .top{color:#5A6275}.top.onimg{color:#080B14;text-shadow:0 0 14px rgba(241,237,228,.9)}
+.img{position:absolute;left:0;width:1080px;background-size:cover}
+.fade{position:absolute;left:0;width:1080px}
+.num{font:800 150px BS;color:#FF5B2E;line-height:1}
+.lab{font:500 26px GM;letter-spacing:.16em}
+h1{font-weight:900;letter-spacing:-.04em;line-height:1.08}
+.sub{word-break:keep-all;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.pg{position:absolute;right:60px;bottom:48px;font:400 22px GM;letter-spacing:.14em;color:#5A6275}
+</style><body id=b><script>
+const P=+location.hash.slice(1),B=document.getElementById('b');
+const tp=(c)=>`<div class="top ${c||''}"><span>GYM BASECAMP</span><span>FIRST DAY — 헬스장</span></div>`;
+const R=n=>`file:///home/claude/lad/card/r${n}.jpg`;
+const info=(n,num,lab,h,sub,bp,z)=>{B.className='bone';B.innerHTML=tp('onimg')+`<div class=img style="top:0;height:760px;background-image:url(${R(n)});background-position:${bp||'center'};background-size:${z||'cover'}"></div><div class=fade style="top:560px;height:200px;background:linear-gradient(rgba(241,237,228,0),#F1EDE4)"></div>
+<div style="position:absolute;left:60px;top:800px"><div style="display:flex;align-items:flex-end;gap:26px"><div class=num>${num}</div><div class=lab style="color:#E8471A;padding-bottom:18px">${lab}</div></div>
+<h1 style="font-size:84px;margin-top:22px">${h}</h1><div class=sub style="font-size:38px;color:#5A6275;margin-top:26px;width:900px">${sub}</div></div><div class=pg>${P} / 6</div>`};
+if(P==1){B.className='ink';B.innerHTML=tp('')+`<div class=img style="top:330px;height:1020px;background-image:url(${R(1)});background-position:center 30%"></div><div class=fade style="top:330px;height:420px;background:linear-gradient(#080B14,rgba(8,11,20,0))"></div><div class=fade style="top:1130px;height:220px;background:linear-gradient(rgba(8,11,20,0),#080B14)"></div>
+<div style="position:absolute;left:60px;top:150px"><h1 style="font-size:122px">헬스장 첫날,<br>뭘 입고 가요?</h1></div>
+<div style="position:absolute;left:60px;top:1130px;font:italic 400 60px CI;color:#C9CFDC">Day one. Four things to check.</div>
+<div style="position:absolute;left:60px;bottom:52px;font:500 24px GM;letter-spacing:.14em;color:#8E9BB8">광고 아님 · 준비물 4가지</div><div style="position:absolute;right:60px;bottom:40px;font:800 64px BS;color:#FF5B2E">→</div>`}
+if(P==2)info(2,'01','상의','땀 나면 빨리<br>마르는 걸','면 티는 젖으면 무거워져요. 라벨에서 흡습속건·기능성 표기를 확인하세요','center 20%');
+if(P==3)info(3,'02','하의','앉았다 일어나도<br>편한 걸','사기 전에 스쿼트 자세로 한 번 앉아 보세요. 당기거나 내려가면 다른 걸로','center 55%');
+if(P==4)info(4,'03','신발','바닥이 납작한<br>운동화','쿠션이 큰 러닝화는 무거운 운동을 할 때 흔들릴 수 있어요','60% 45%','150%');
+if(P==5)info(5,'04','가방','수건 · 물병<br>여벌 티 한 장','땀이 식으면 추워요. 마른 티 한 장만 더 챙기면 끝','center 60%');
+if(P==6){B.className='ink';B.innerHTML=tp('')+`<div style="position:absolute;left:0;right:0;top:250px;text-align:center"><svg width=360 height=360 viewBox="0 0 360 360"><circle cx=180 cy=180 r=172 fill="#0E1322"/><circle cx=180 cy=180 r=150 fill=none stroke="#2A3148" stroke-width=6 /><path d="M180 30 A150 150 0 1 1 55 263" fill=none stroke="#F1EDE4" stroke-width=6 stroke-linecap=round transform="rotate(0 180 180)"/><circle cx=55 cy=263 r=11 fill="#FF5B2E"/><text x=180 y=215 text-anchor=middle font-family=BS font-weight=900 font-size=150 fill="#F1EDE4">GB</text><text x=180 y=262 text-anchor=middle font-family=GM font-size=26 letter-spacing=6 fill="#8E9BB8">BASECAMP</text></svg></div>
+<div style="position:absolute;left:0;right:0;top:660px;text-align:center;font:italic 400 110px CI;color:#F1EDE4">Find yours.</div>
+<div style="position:absolute;left:60px;right:60px;top:830px;text-align:center"><h1 style="font-size:66px">저장해 두고<br>가방 쌀 때 확인</h1></div>
+<div style="position:absolute;left:60px;right:60px;top:1110px;height:100px;background:#0E1322;border-left:10px solid #FF5B2E;display:flex;align-items:center;padding-left:34px;font-weight:800;font-size:40px;letter-spacing:-.02em">내 종목 운동복 1위는? → gymbasecamp.kr</div>
+<div style="position:absolute;left:60px;bottom:52px;font:500 24px GM;letter-spacing:.14em;color:#8E9BB8">광고 아님 · 순위에 광고 안 섞음</div>`}
+</script>

@@ -1,0 +1,25 @@
+{
+ "video": "reels/queue/2027-01-03.mp4",
+ "caption": "새해 첫 주, 딱 75번만 해볼까요? 💪\n\n스쿼트 · 런지 · 푸시업 · 점핑잭 · 점프\n동작마다 5번씩, 3세트 = 75번 (5×5×3)\n\n처음이면 3번씩 2세트(30번)부터.\n푸시업이 힘들면 무릎 대고, 아프면 바로 멈추기.\n\n같이 할 친구 1명 태그하기 👇\n💬 오늘 75번, 누구랑 해볼래요?\n\n운동복 고르는 중이면 👉 프로필 링크 gymbasecamp.kr\n\n#새해운동 #운동챌린지 #맨몸운동 #홈트 #GYMBASECAMP",
+ "cover": "reels/covers/2027-01-03.jpg",
+ "platforms": [
+  "instagram"
+ ],
+ "approved": false,
+ "meta": {
+  "format": "challenge",
+  "topic": "5동작×5번×3세트=75번 맨몸 챌린지(낮 실내 체육관)",
+  "sport": "여러 종목",
+  "ep": null,
+  "hook": "새해 첫 주, 딱 75번",
+  "length_s": 17.4,
+  "generator": "gen/ladder75 (3D, duo10/w2027 엔진)",
+  "music": "없음 — 자체 효과음만",
+  "music_suggest": [
+   "인스타 라이브러리: 경쾌한 업비트 팝 (120 BPM 안팎)",
+   "인스타 라이브러리: 드럼 중심 모티베이션 비트 (110~125 BPM)"
+  ],
+  "cover_style": "NIGHT SCORE",
+  "sources": "없음(수치는 5×5×3=75, 3×5×2=30 계산)"
+ }
+}
